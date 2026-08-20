@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Generate breathtaking AI images instantly with PixelCraft. Discover custom style filters, prompt extensions, credit analytics, and a vibrant community art gallery.">
+  <title>PixelCraft AI | Premium AI Image Generation & Creative Studio</title>
+  
+  <!-- Modern Typography from Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- App Shell Container -->
+  <div class="app-shell">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" aria-label="Main Navigation">
+      <div class="sidebar-brand">
+        <div class="brand-logo">
+          <i data-lucide="sparkles" class="logo-icon"></i>
+        </div>
+        <span class="brand-name">PixelCraft<span class="logo-dot">.</span><span class="logo-sub">AI</span></span>
+      </div>
+      
+      <nav class="sidebar-menu" aria-label="Sidebar Menu">
+        <button id="nav-studio" class="menu-item active" aria-label="Open AI Generation Studio">
+          <i data-lucide="wand-2"></i>
+          <span>Creative Studio</span>
+        </button>
+        <button id="nav-gallery" class="menu-item" aria-label="Open Community Showcase Gallery">
+          <i data-lucide="image"></i>
+          <span>Showcase Gallery</span>
+        </button>
+        <button id="nav-dashboard" class="menu-item" aria-label="Open Usage Analytics Dashboard">
+          <i data-lucide="bar-chart-3"></i>
+          <span>Analytics Hub</span>
+        </button>
+      </nav>
+      
+      <div class="sidebar-footer">
+        <div class="credit-card">
+          <div class="credit-card-header">
+            <span class="credit-label">Credits Remaining</span>
+            <span id="credit-count" class="credit-value">96/100</span>
+          </div>
+          <div class="credit-progress-track">
+            <div id="credit-progress-bar" class="credit-progress-fill" style="width: 96%"></div>
+          </div>
+          <button id="btn-reset-credits" class="btn-secondary-sm" aria-label="Reload Credits">
+            <i data-lucide="rotate-ccw"></i>
+            <span>Reload Credits</span>
+          </button>
+        </div>
+        <div class="user-profile">
+          <div class="user-avatar">AP</div>
+          <div class="user-info">
+            <span class="user-name">Creative Artist</span>
+            <span class="user-tier">Premium Plan</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-layout">
+      
+      <!-- Top Header Bar -->
+      <header class="app-header">
+        <div class="header-left">
+          <h1 id="page-title">Creative Studio</h1>
+          <p id="page-subtitle">Transform your imaginations into digital masterpieces using our advanced AI algorithms.</p>
+        </div>
+        <div class="header-right">
+          <button class="icon-btn tooltip" data-tooltip="Documentation">
+            <i data-lucide="help-circle"></i>
+          </button>
+          <button class="icon-btn notification-btn" data-tooltip="Notifications">
+            <i data-lucide="bell"></i>
+            <span class="notification-badge"></span>
+          </button>
+          <div class="theme-badge">
+            <i data-lucide="moon" class="theme-icon"></i>
+            <span>Dark Glow Mode</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- View Containers -->
+      <div class="view-content">
+
+        <!-- VIEW 1: CREATIVE STUDIO -->
+        <section id="view-studio" class="app-view active" aria-labelledby="studio-title">
+          <h2 id="studio-title" class="sr-only">AI Image Generation Workspace</h2>
+          <div class="studio-grid">
+            
+            <!-- Left Side: Control Panel -->
+            <div class="control-deck glass-card">
+              <div class="deck-section">
+                <div class="section-title-bar">
+                  <label for="prompt-input" class="deck-section-label">Describe your vision</label>
+                  <button id="btn-enhance" class="btn-enhance" title="Improve prompt details automatically">
+                    <i data-lucide="sparkle"></i>
+                    <span>Enhance Prompt</span>
+                  </button>
+                </div>
+                <div class="prompt-input-wrapper">
+                  <textarea id="prompt-input" placeholder="A futuristic neon city surrounded by digital cherry blossoms at night, synthwave aesthetic..." maxlength="500"></textarea>
+                  <div class="textarea-actions">
+                    <span id="prompt-char-count">0/500</span>
+                    <button id="btn-surprise-me" class="btn-text" type="button">Surprise Me</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Style Selection -->
+              <div class="deck-section">
+                <span class="deck-section-label">Select Artistic Preset</span>
+                <div class="style-grid" role="radiogroup" aria-label="Style Presets">
+                  <button type="button" class="style-card active" data-style="None" role="radio" aria-checked="true" id="style-none">
+                    <div class="style-preview style-none-bg"></div>
+                    <span class="style-name">None</span>
+                  </button>
+                  <button type="button" class="style-card" data-style="Cyberpunk" role="radio" aria-checked="false" id="style-cyberpunk">
+                    <div class="style-preview style-cyberpunk-bg"></div>
+                    <span class="style-name">Cyberpunk</span>
+                  </button>
+                  <button type="button" class="style-card" data-style="Fantasy" role="radio" aria-checked="false" id="style-fantasy">
+                    <div class="style-preview style-fantasy-bg"></div>
+                    <span class="style-name">Fantasy</span>
+                  </button>
+                  <button type="button" class="style-card" data-style="Anime" role="radio" aria-checked="false" id="style-anime">
+                    <div class="style-preview style-anime-bg"></div>
+                    <span class="style-name">Anime</span>
+                  </button>
+                  <button type="button" class="style-card" data-style="Cinematic" role="radio" aria-checked="false" id="style-cinematic">
+                    <div class="style-preview style-cinematic-bg"></div>
+                    <span class="style-name">Cinematic</span>
+                  </button>
+                  <button type="button" class="style-card" data-style="3D Render" role="radio" aria-checked="false" id="style-3d">
+                    <div class="style-preview style-3d-bg"></div>
+                    <span class="style-name">3D Render</span>
+                  </button>
+                  <button type="button" class="style-card" data-style="Watercolor" role="radio" aria-checked="false" id="style-watercolor">
+                    <div class="style-preview style-watercolor-bg"></div>
+                    <span class="style-name">Watercolor</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Dimensions / Aspect Ratio -->
+              <div class="deck-section">
+                <span class="deck-section-label">Aspect Ratio (Dimensions)</span>
+                <div class="ratio-selectors" role="radiogroup" aria-label="Aspect Ratio Selectors">
+                  <button type="button" class="ratio-btn active" data-ratio="1:1" role="radio" aria-checked="true" id="ratio-1-1">
+                    <span class="ratio-box ratio-1-1"></span>
+                    <span class="ratio-text">1:1 Square</span>
+                  </button>
+                  <button type="button" class="ratio-btn" data-ratio="16:9" role="radio" aria-checked="false" id="ratio-16-9">
+                    <span class="ratio-box ratio-16-9"></span>
+                    <span class="ratio-text">16:9 Cinema</span>
+                  </button>
+                  <button type="button" class="ratio-btn" data-ratio="9:16" role="radio" aria-checked="false" id="ratio-9-16">
+                    <span class="ratio-box ratio-9-16"></span>
+                    <span class="ratio-text">9:16 Mobile</span>
+                  </button>
+                  <button type="button" class="ratio-btn" data-ratio="3:4" role="radio" aria-checked="false" id="ratio-3-4">
+                    <span class="ratio-box ratio-3-4"></span>
+                    <span class="ratio-text">3:4 Portrait</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Advanced Settings (Collapsible) -->
+              <div class="deck-section advanced-settings">
+                <button id="btn-toggle-advanced" class="advanced-toggle-btn" type="button" aria-expanded="false" aria-controls="advanced-panel">
+                  <span>Advanced Parameters</span>
+                  <i data-lucide="chevron-down" class="toggle-icon"></i>
+                </button>
+                <div id="advanced-panel" class="advanced-panel hidden">
+                  <div class="param-row">
+                    <div class="param-header">
+                      <label for="input-seed">Custom Seed</label>
+                      <span class="param-desc">Default: Random</span>
+                    </div>
+                    <input type="number" id="input-seed" placeholder="e.g., 42790" min="0">
+                  </div>
+                  
+                  <div class="param-row">
+                    <div class="param-header">
+                      <label for="input-guidance">Guidance Scale</label>
+                      <span id="guidance-value" class="param-val">7.5</span>
+                    </div>
+                    <input type="range" id="input-guidance" min="1" max="20" step="0.5" value="7.5">
+                  </div>
+                </div>
+              </div>
+
+              <!-- Action Generation Button -->
+              <button id="btn-generate" class="btn-primary-glow">
+                <i data-lucide="sparkles"></i>
+                <span>Generate Masterpiece</span>
+                <span class="cost-tag">1 Credit</span>
+              </button>
+            </div>
+
+            <!-- Right Side: Canvas Viewer -->
+            <div class="canvas-panel glass-card">
+              
+              <!-- State 1: Placeholder/Welcome -->
+              <div id="canvas-placeholder" class="canvas-state active">
+                <div class="visual-placeholder-glow"></div>
+                <div class="placeholder-icon-wrap">
+                  <i data-lucide="palette" class="floating-animation"></i>
+                </div>
+                <h3>Your Creative Canvas</h3>
+                <p>Describe your creative prompts on the control panel, choose standard styles and dimensions, and launch generation.</p>
+                <div class="suggestion-pills">
+                  <span class="suggestion-title">Try these:</span>
+                  <button class="pill-suggestion">steampunk clockwork hummingbird hovering over flower</button>
+                  <button class="pill-suggestion">medieval castle on a hill overlooking sea watercolor</button>
+                  <button class="pill-suggestion">cyberpunk neon street in rain with reflections</button>
+                </div>
+              </div>
+
+              <!-- State 2: Loading Generation -->
+              <div id="canvas-loading" class="canvas-state hidden">
+                <div class="loading-ring-wrap">
+                  <div class="loading-ring"></div>
+                  <div class="loading-ring-inner"></div>
+                  <i data-lucide="wand-2" class="loading-icon-spin"></i>
+                </div>
+                <h3 class="shimmer-text">Weaving Neural Networks...</h3>
+                <p class="loading-prompt-display">"..."</p>
+                <div class="progress-bar-container">
+                  <div class="progress-bar-fill"></div>
+                </div>
+                <span class="loading-time">Generates in 3-8 seconds</span>
+              </div>
+
+              <!-- State 3: Display Image -->
+              <div id="canvas-result" class="canvas-state hidden">
+                <div class="result-image-wrapper">
+                  <img id="result-img" src="" alt="AI generated art output">
+                  
+                  <div class="image-actions-overlay">
+                    <button id="btn-download" class="action-btn" title="Download image to device">
+                      <i data-lucide="download"></i>
+                      <span>Download</span>
+                    </button>
+                    <button id="btn-remix" class="action-btn" title="Copy parameters back to editor">
+                      <i data-lucide="copy"></i>
+                      <span>Remix Details</span>
+                    </button>
+                    <button id="btn-delete-active" class="action-btn-danger" title="Delete generation">
+                      <i data-lucide="trash-2"></i>
+                    </button>
+                  </div>
+                </div>
+                
+                <div class="result-details-card">
+                  <div class="result-meta">
+                    <span class="detail-badge"><i data-lucide="tag"></i> <span id="res-style-badge">Cyberpunk</span></span>
+                    <span class="detail-badge"><i data-lucide="maximize"></i> <span id="res-ratio-badge">16:9</span></span>
+                    <span class="detail-badge"><i data-lucide="hash"></i> <span id="res-seed-badge">42</span></span>
+                  </div>
+                  <div class="prompt-text-box">
+                    <span class="prompt-label">Enhanced Prompt:</span>
+                    <p id="res-prompt-text"></p>
+                    <button id="btn-copy-prompt" class="btn-text-sm">
+                      <i data-lucide="clipboard"></i> Copy Prompt
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 2: SHOWCASE GALLERY -->
+        <section id="view-gallery" class="app-view hidden" aria-labelledby="gallery-title">
+          <div class="gallery-controls glass-card">
+            <div class="search-input-wrap">
+              <i data-lucide="search" class="search-icon"></i>
+              <input type="text" id="gallery-search" placeholder="Search gallery by prompt or styles...">
+            </div>
+            <div class="gallery-filters">
+              <button class="filter-pill active" data-filter="All">All Projects</button>
+              <button class="filter-pill" data-filter="Cyberpunk">Cyberpunk</button>
+              <button class="filter-pill" data-filter="Fantasy">Fantasy</button>
+              <button class="filter-pill" data-filter="Anime">Anime</button>
+              <button class="filter-pill" data-filter="Cinematic">Cinematic</button>
+              <button class="filter-pill" data-filter="3D Render">3D Render</button>
+              <button class="filter-pill" data-filter="Watercolor">Watercolor</button>
+            </div>
+          </div>
+
+          <div id="gallery-grid" class="masonry-grid">
+            <!-- Dynamically populated in app.js -->
+          </div>
+          
+          <div id="gallery-empty" class="empty-state hidden">
+            <i data-lucide="image-off"></i>
+            <h3>No Generations Found</h3>
+            <p>Try searching for another keyword or go generate something in the Creative Studio!</p>
+          </div>
+        </section>
+
+        <!-- VIEW 3: ANALYTICS HUB -->
+        <section id="view-dashboard" class="app-view hidden" aria-labelledby="dashboard-title">
+          
+          <!-- Top KPI Card Row -->
+          <div class="stats-kpi-grid">
+            <div class="kpi-card glass-card">
+              <div class="kpi-icon-wrap cyan-glow">
+                <i data-lucide="image"></i>
+              </div>
+              <div class="kpi-details">
+                <span class="kpi-title">Total Generations</span>
+                <span id="kpi-total-gen" class="kpi-value">0</span>
+              </div>
+              <div class="kpi-subtext">Images rendered successfully</div>
+            </div>
+
+            <div class="kpi-card glass-card">
+              <div class="kpi-icon-wrap pink-glow">
+                <i data-lucide="heart"></i>
+              </div>
+              <div class="kpi-details">
+                <span class="kpi-title">Favorites & Likes</span>
+                <span id="kpi-total-likes" class="kpi-value">0</span>
+              </div>
+              <div class="kpi-subtext">Community appreciation score</div>
+            </div>
+
+            <div class="kpi-card glass-card">
+              <div class="kpi-icon-wrap gold-glow">
+                <i data-lucide="zap"></i>
+              </div>
+              <div class="kpi-details">
+                <span class="kpi-title">Remaining Power</span>
+                <span id="kpi-remaining-credits" class="kpi-value">0</span>
+              </div>
+              <div class="kpi-subtext">Credits for new requests</div>
+            </div>
+
+            <div class="kpi-card glass-card">
+              <div class="kpi-icon-wrap green-glow">
+                <i data-lucide="cpu"></i>
+              </div>
+              <div class="kpi-details">
+                <span class="kpi-title">AI Core Status</span>
+                <span class="kpi-value text-green">ONLINE</span>
+              </div>
+              <div class="kpi-subtext">Neural API is fully operational</div>
+            </div>
+          </div>
+
+          <!-- Charts and Configuration Layout -->
+          <div class="stats-charts-row">
+            
+            <!-- Credit Allocation Gauge Card -->
+            <div class="chart-card glass-card">
+              <h3>Credit Account Summary</h3>
+              <p class="chart-desc">Usage distribution and recovery options</p>
+              
+              <div class="gauge-display-container">
+                <div class="donut-chart-mock">
+                  <div class="donut-chart-fill" id="donut-fill" style="transform: rotate(180deg);"></div>
+                  <div class="donut-chart-center">
+                    <span id="donut-percent" class="donut-val">0%</span>
+                    <span class="donut-lbl">Used</span>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="gauge-details">
+                <div class="gauge-stat">
+                  <span class="dot-indicator cyan"></span>
+                  <span>Used Credits: <strong id="val-used-credits">0</strong></span>
+                </div>
+                <div class="gauge-stat">
+                  <span class="dot-indicator grey"></span>
+                  <span>Available Credits: <strong id="val-avail-credits">0</strong></span>
+                </div>
+              </div>
+
+              <div class="dashboard-actions">
+                <button id="btn-dashboard-reset" class="btn-primary-glow w-100">
+                  <i data-lucide="rotate-ccw"></i>
+                  <span>Reload Credits to 100</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Style Distribution Bar Chart Card -->
+            <div class="chart-card glass-card flex-2">
+              <h3>Artistic Presets Breakdown</h3>
+              <p class="chart-desc">Popularity index of art style filters applied</p>
+              
+              <div class="bar-chart-container" id="bar-chart-wrapper">
+                <!-- Dynamically populated in app.js -->
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Generation Calendar Activity Card -->
+          <div class="activity-card glass-card">
+            <h3>Recent Platform Activity</h3>
+            <p class="chart-desc">Daily image generation frequency logged by local database</p>
+            
+            <div class="activity-timeline-wrap" id="activity-timeline">
+              <!-- Dynamically populated in app.js -->
+            </div>
+          </div>
+
+        </section>
+
+      </div>
+
+      <!-- App Footer -->
+      <footer class="app-footer">
+        <p>&copy; 2026 PixelCraft AI. Engineered for premium digital creation interfaces.</p>
+        <div class="footer-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">API Documentation</a>
+          <a href="#">System Diagnostics</a>
+        </div>
+      </footer>
+    </main>
+
+  </div>
+
+  <!-- Toast Notification System -->
+  <div id="toast-container" class="toast-container"></div>
+
+</body>
+</html>
