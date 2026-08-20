@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OmniAI Studio — Next-Gen AI Workspace</title>
+  <meta name="description" content="All-in-one AI Studio featuring multimodal chat, live code sandbox, generative image canvas, real-time audio visualizer, and vision analysis.">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Icons via Feather Icons / SVG -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-layout" id="app-layout">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="brand-logo">
+          <div class="logo-icon">
+            <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+            </svg>
+          </div>
+          <div class="brand-info">
+            <span class="brand-name">Omni<span class="gradient-text">AI</span></span>
+            <span class="brand-badge">STUDIO v2.5</span>
+          </div>
+        </div>
+        <button class="icon-btn sidebar-toggle-btn" id="sidebar-collapse-btn" title="Toggle Sidebar (Ctrl+B)">
+          <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line></svg>
+        </button>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="sidebar-nav">
+        <div class="nav-section-title">Core Modules</div>
+        
+        <button class="nav-item active" data-tab="chat" id="nav-tab-chat">
+          <div class="nav-icon">
+            <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+          </div>
+          <span class="nav-label">OmniChat</span>
+          <span class="nav-pill">Multi-modal</span>
+        </button>
+
+        <button class="nav-item" data-tab="code" id="nav-tab-code">
+          <div class="nav-icon">
+            <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+          </div>
+          <span class="nav-label">Code Studio</span>
+          <span class="nav-pill highlight">Live Runner</span>
+        </button>
+
+        <button class="nav-item" data-tab="image" id="nav-tab-image">
+          <div class="nav-icon">
+            <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+          </div>
+          <span class="nav-label">Image Studio</span>
+          <span class="nav-pill">Gen Canvas</span>
+        </button>
+
+        <button class="nav-item" data-tab="vision" id="nav-tab-vision">
+          <div class="nav-icon">
+            <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+          </div>
+          <span class="nav-label">Vision Inspector</span>
+        </button>
+
+        <button class="nav-item" data-tab="audio" id="nav-tab-audio">
+          <div class="nav-icon">
+            <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="23"></line><line x1="8" y1="23" x2="16" y2="23"></line></svg>
+          </div>
+          <span class="nav-label">Audio & Voice</span>
+          <span class="nav-pill">Realtime</span>
+        </button>
+
+        <div class="nav-section-title">System & Tools</div>
+
+        <button class="nav-item" data-tab="history" id="nav-tab-history">
+          <div class="nav-icon">
+            <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+          </div>
+          <span class="nav-label">History & Archives</span>
+        </button>
+
+        <button class="nav-item" data-tab="settings" id="nav-tab-settings">
+          <div class="nav-icon">
+            <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+          </div>
+          <span class="nav-label">Settings & API</span>
+        </button>
+      </nav>
+
+      <!-- Sidebar Footer / Status -->
+      <div class="sidebar-footer">
+        <div class="api-status-indicator" id="sidebar-api-status" title="Connection Mode">
+          <div class="status-dot online"></div>
+          <div class="status-text-wrap">
+            <span class="status-title" id="connection-mode-title">Smart Simulation Mode</span>
+            <span class="status-subtitle" id="connection-mode-sub">Zero-latency Native Engine</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      
+      <!-- Top Application Header -->
+      <header class="top-header">
+        <div class="header-left">
+          <button class="mobile-nav-toggle icon-btn" id="mobile-menu-btn" aria-label="Open Navigation">
+            <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+          </button>
+          
+          <div class="header-context">
+            <h1 class="header-module-title" id="module-title">OmniChat AI</h1>
+            <span class="header-module-desc" id="module-desc">Multimodal conversational intelligence with streaming & code tools</span>
+          </div>
+        </div>
+
+        <div class="header-right">
+          <!-- Command Palette Trigger -->
+          <button class="quick-cmd-btn" id="cmd-palette-btn" title="Command Palette (Ctrl+K)">
+            <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <span>Command Menu</span>
+            <kbd>Ctrl K</kbd>
+          </button>
+
+          <!-- Model Selector Dropdown -->
+          <div class="model-selector-wrapper">
+            <select id="global-model-select" class="glass-select" aria-label="Select AI Model">
+              <option value="gemini-2.5-flash">Gemini 2.5 Flash (Ultra-Fast)</option>
+              <option value="gemini-1.5-pro">Gemini 1.5 Pro (Deep Reasoning)</option>
+              <option value="claude-3.5-sonnet">Claude 3.5 Sonnet (Coding Spec)</option>
+              <option value="gpt-4o">GPT-4o Omnimodal</option>
+            </select>
+          </div>
+
+          <!-- Theme Toggle -->
+          <button class="icon-btn" id="theme-toggle-btn" title="Toggle Light/Dark Theme">
+            <svg class="sun-icon" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+            <svg class="moon-icon" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- View Containers -->
+      <div class="workspace-views">
+
+        <!-- ============================================ -->
+        <!-- VIEW 1: OMNICHAT                           -->
+        <!-- ============================================ -->
+        <section class="view-panel active" id="view-chat">
+          <div class="chat-container">
+            
+            <!-- Chat Action Bar -->
+            <div class="chat-subbar">
+              <div class="persona-selector">
+                <span class="subbar-label">AI Persona:</span>
+                <div class="persona-pills" id="persona-pills">
+                  <button class="persona-pill active" data-persona="architect">⚡ Full-Stack Architect</button>
+                  <button class="persona-pill" data-persona="coder">💻 Code Master</button>
+                  <button class="persona-pill" data-persona="writer">✍️ Creative Writer</button>
+                  <button class="persona-pill" data-persona="analyst">📊 Data Scientist</button>
+                  <button class="persona-pill" data-persona="assistant">🧠 Concise Assistant</button>
+                </div>
+              </div>
+
+              <div class="chat-controls">
+                <button class="btn btn-sm btn-ghost" id="clear-chat-btn" title="Clear Current Chat">
+                  <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                  Clear
+                </button>
+                <button class="btn btn-sm btn-ghost" id="export-chat-btn" title="Export to Markdown">
+                  <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                  Export
+                </button>
+              </div>
+            </div>
+
+            <!-- Messages Stream Area -->
+            <div class="chat-messages-area" id="chat-messages-area">
+              
+              <!-- Welcome Hero Screen -->
+              <div class="chat-welcome-hero" id="chat-welcome-hero">
+                <div class="hero-sparkle-icon">✨</div>
+                <h2>What shall we build or solve today?</h2>
+                <p>Select a quick workflow prompt below or type your custom instruction.</p>
+
+                <div class="prompt-cards-grid">
+                  <div class="prompt-card" data-prompt="Build a modern interactive glassmorphism pricing card component with CSS animations and responsive grid.">
+                    <div class="card-icon">🎨</div>
+                    <div class="card-title">Frontend UI Component</div>
+                    <div class="card-desc">Generate sleek glassmorphic pricing cards with CSS</div>
+                  </div>
+
+                  <div class="prompt-card" data-prompt="Write an optimized JavaScript algorithm to find the longest palindromic substring with time complexity analysis and unit test cases.">
+                    <div class="card-icon">⚡</div>
+                    <div class="card-title">Algorithm & Big-O</div>
+                    <div class="card-desc">Optimized substring finder with test assertions</div>
+                  </div>
+
+                  <div class="prompt-card" data-prompt="Explain quantum computing concepts to a software engineer, specifically focusing on qubits, superposition, and entanglement.">
+                    <div class="card-icon">🔬</div>
+                    <div class="card-title">Deep Technical Explainer</div>
+                    <div class="card-desc">Quantum computing breakdown for software engineers</div>
+                  </div>
+
+                  <div class="prompt-card" data-prompt="Design a scalable microservices architecture for a real-time collaborative whiteboard app handling 100k concurrent users.">
+                    <div class="card-icon">🏗️</div>
+                    <div class="card-title">System Architecture</div>
+                    <div class="card-desc">Real-time collaborative whiteboard architecture plan</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Message Bubbles will be injected here dynamically -->
+              <div class="messages-list" id="messages-list"></div>
+            </div>
+
+            <!-- Chat Input Dock -->
+            <div class="chat-dock-container">
+              
+              <!-- Attachment Preview Bar -->
+              <div class="dock-attachment-preview" id="dock-attachment-preview" style="display: none;">
+                <div class="attachment-chip">
+                  <span class="attachment-name" id="attachment-chip-name">image.png</span>
+                  <button class="remove-attachment-btn" id="remove-attachment-btn">&times;</button>
+                </div>
+              </div>
+
+              <div class="chat-dock-box">
+                <button class="dock-action-btn" id="dock-upload-btn" title="Upload Image / Doc">
+                  <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"></path></svg>
+                  <input type="file" id="dock-file-input" accept="image/*,.txt,.json,.js,.py,.md" style="display: none;">
+                </button>
+
+                <textarea id="chat-input" class="chat-textarea" placeholder="Ask anything, generate code, brainstorm, analyze... (Press Enter to send, Shift+Enter for newline)" rows="1"></textarea>
+
+                <button class="dock-action-btn" id="dock-voice-btn" title="Voice Input (Speech-to-Text)">
+                  <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="23"></line><line x1="8" y1="23" x2="16" y2="23"></line></svg>
+                </button>
+
+                <button class="send-btn" id="chat-send-btn" title="Send Prompt (Enter)">
+                  <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                </button>
+              </div>
+
+              <div class="dock-footer-info">
+                <span class="info-pill"><kbd>Ctrl+Enter</kbd> Send</span>
+                <span class="info-pill">Markdown & Live Sandbox Enabled</span>
+                <span class="info-pill token-counter" id="chat-token-counter">0 chars / 0 words</span>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- ============================================ -->
+        <!-- VIEW 2: CODE STUDIO & LIVE SANDBOX           -->
+        <!-- ============================================ -->
+        <section class="view-panel" id="view-code">
+          <div class="code-studio-layout">
+            
+            <!-- Code Editor Column -->
+            <div class="code-editor-pane">
+              <div class="editor-toolbar">
+                <div class="toolbar-left">
+                  <div class="lang-selector-wrap">
+                    <select id="code-lang-select" class="glass-select-sm">
+                      <option value="html">HTML5 + CSS3 + JS (Live Sandbox)</option>
+                      <option value="javascript">JavaScript (ESNext)</option>
+                      <option value="typescript">TypeScript</option>
+                      <option value="python">Python 3</option>
+                      <option value="sql">PostgreSQL / SQL</option>
+                    </select>
+                  </div>
+
+                  <div class="snippet-presets-wrap">
+                    <select id="code-preset-select" class="glass-select-sm">
+                      <option value="">✨ Load AI Templates...</option>
+                      <option value="3d-card">3D Glass Interactive Card</option>
+                      <option value="particle-canvas">Neon Particle Canvas Engine</option>
+                      <option value="calculator">Modern Neumorphic Calculator</option>
+                      <option value="rest-client">Async REST Data Fetcher</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="toolbar-right">
+                  <button class="btn btn-xs btn-outline" id="btn-format-code" title="Format & Beautify Code">Format</button>
+                  <button class="btn btn-xs btn-outline" id="btn-copy-code" title="Copy Code to Clipboard">Copy</button>
+                  <button class="btn btn-xs btn-primary" id="btn-run-code" title="Execute Code (Ctrl+Enter)">
+                    <svg viewBox="0 0 24 24" width="12" height="12" stroke="currentColor" stroke-width="2" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                    Run Live
+                  </button>
+                </div>
+              </div>
+
+              <!-- AI Code Action Quickbar -->
+              <div class="code-ai-action-bar">
+                <span class="action-bar-label">AI Assist:</span>
+                <button class="ai-pill-btn" data-action="explain">🔍 Explain Code</button>
+                <button class="ai-pill-btn" data-action="refactor">⚡ Optimize & Refactor</button>
+                <button class="ai-pill-btn" data-action="debug">🐛 Find Bugs</button>
+                <button class="ai-pill-btn" data-action="tests">🧪 Generate Unit Tests</button>
+                <button class="ai-pill-btn" data-action="doc">📝 Add JSDoc / Comments</button>
+              </div>
+
+              <!-- Text Editor Area -->
+              <div class="editor-textarea-wrapper">
+                <div class="line-numbers" id="editor-line-numbers">1</div>
+                <textarea id="code-editor-input" class="code-editor-textarea" spellcheck="false" placeholder="Write code or paste snippets here..."></textarea>
+              </div>
+            </div>
+
+            <!-- Live Output / Sandbox Column -->
+            <div class="code-preview-pane">
+              <div class="preview-header">
+                <div class="preview-tabs">
+                  <button class="preview-tab active" data-target="sandbox">
+                    <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+                    Live Preview
+                  </button>
+                  <button class="preview-tab" data-target="console">
+                    <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none"><polyline points="4 17 10 11 4 5"></polyline><line x1="12" y1="19" x2="20" y2="19"></line></svg>
+                    Console Output (<span id="console-count">0</span>)
+                  </button>
+                  <button class="preview-tab" data-target="ai-review">
+                    <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                    AI Insights
+                  </button>
+                </div>
+
+                <div class="preview-actions">
+                  <button class="icon-btn-sm" id="btn-refresh-preview" title="Reload Sandbox">
+                    <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>
+                  </button>
+                  <button class="icon-btn-sm" id="btn-fullscreen-preview" title="Full Window View">
+                    <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Output Viewports -->
+              <div class="preview-body">
+                <!-- Sandbox Iframe Viewport -->
+                <div class="preview-viewport-item active" id="tab-viewport-sandbox">
+                  <iframe id="live-sandbox-frame" sandbox="allow-scripts allow-modals" title="Code Sandbox Preview"></iframe>
+                </div>
+
+                <!-- Console Viewport -->
+                <div class="preview-viewport-item" id="tab-viewport-console">
+                  <div class="console-log-box" id="console-logs-list">
+                    <div class="console-row system-msg">Console ready. Log statements from sandbox appear here.</div>
+                  </div>
+                  <div class="console-footer">
+                    <button class="btn btn-xs btn-ghost" id="btn-clear-console">Clear Console</button>
+                  </div>
+                </div>
+
+                <!-- AI Review Viewport -->
+                <div class="preview-viewport-item" id="tab-viewport-ai-review">
+                  <div class="ai-review-content" id="ai-review-text">
+                    <div class="empty-state">
+                      <div class="empty-icon">💡</div>
+                      <h3>No AI analysis triggered yet</h3>
+                      <p>Click any AI Assist pill above (Explain, Refactor, Debug, Tests) to generate instant deep code reviews.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- ============================================ -->
+        <!-- VIEW 3: IMAGE STUDIO & CANVAS                -->
+        <!-- ============================================ -->
+        <section class="view-panel" id="view-image">
+          <div class="image-studio-layout">
+            
+            <!-- Controls Sidebar -->
+            <div class="image-controls-pane">
+              <div class="panel-section">
+                <label class="section-label" for="image-prompt-input">Prompt Description</label>
+                <textarea id="image-prompt-input" class="glass-textarea" rows="3" placeholder="A futuristic cyberpunk floating city with neon holographic billboards and waterfalls at twilight, highly detailed, 8k octane render..."></textarea>
+              </div>
+
+              <div class="panel-section">
+                <label class="section-label">Style Preset</label>
+                <div class="style-preset-grid" id="style-presets-list">
+                  <button class="style-card active" data-style="cyberpunk">
+                    <span class="style-name">Cyberpunk</span>
+                  </button>
+                  <button class="style-card" data-style="anime">
+                    <span class="style-name">3D Anime</span>
+                  </button>
+                  <button class="style-card" data-style="photoreal">
+                    <span class="style-name">Photoreal</span>
+                  </button>
+                  <button class="style-card" data-style="oilpainting">
+                    <span class="style-name">Oil Art</span>
+                  </button>
+                  <button class="style-card" data-style="synthwave">
+                    <span class="style-name">Synthwave</span>
+                  </button>
+                  <button class="style-card" data-style="minimal">
+                    <span class="style-name">Vector Art</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="panel-row-2">
+                <div class="panel-section">
+                  <label class="section-label" for="aspect-ratio-select">Aspect Ratio</label>
+                  <select id="aspect-ratio-select" class="glass-select">
+                    <option value="1:1">1:1 Square</option>
+                    <option value="16:9">16:9 Landscape</option>
+                    <option value="9:16">9:16 Portrait</option>
+                    <option value="4:3">4:3 Standard</option>
+                  </select>
+                </div>
+                <div class="panel-section">
+                  <label class="section-label" for="gen-seed-input">Seed</label>
+                  <input type="number" id="gen-seed-input" class="glass-input" placeholder="Random" value="42">
+                </div>
+              </div>
+
+              <div class="panel-section">
+                <label class="section-label" for="image-negative-prompt">Negative Prompt</label>
+                <input type="text" id="image-negative-prompt" class="glass-input" placeholder="blurry, distorted, low quality, artifacts, watermark" value="blurry, distorted, low quality, watermarks">
+              </div>
+
+              <button class="btn btn-primary btn-block btn-lg" id="btn-generate-image">
+                <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                Generate Artwork
+              </button>
+
+              <!-- Canvas Adjustments Post-Processing -->
+              <div class="canvas-filters-group">
+                <div class="section-divider">Post-Processing Filters</div>
+                
+                <div class="filter-slider-row">
+                  <label for="filter-brightness">Brightness</label>
+                  <input type="range" id="filter-brightness" min="50" max="150" value="100" class="range-slider">
+                </div>
+                <div class="filter-slider-row">
+                  <label for="filter-contrast">Contrast</label>
+                  <input type="range" id="filter-contrast" min="50" max="150" value="100" class="range-slider">
+                </div>
+                <div class="filter-slider-row">
+                  <label for="filter-saturation">Saturation</label>
+                  <input type="range" id="filter-saturation" min="0" max="200" value="100" class="range-slider">
+                </div>
+                <div class="filter-slider-row">
+                  <label for="filter-hue">Hue Shift</label>
+                  <input type="range" id="filter-hue" min="0" max="360" value="0" class="range-slider">
+                </div>
+                <button class="btn btn-xs btn-ghost" id="btn-reset-filters">Reset Filters</button>
+              </div>
+            </div>
+
+            <!-- Canvas Display Pane -->
+            <div class="image-canvas-pane">
+              <div class="canvas-wrapper-box" id="canvas-wrapper-box">
+                <canvas id="generative-ai-canvas" width="800" height="800"></canvas>
+                <div class="canvas-loading-overlay" id="canvas-loading" style="display: none;">
+                  <div class="loader-spinner"></div>
+                  <span class="loading-text">Synthesizing Neural Visuals...</span>
+                </div>
+              </div>
+
+              <!-- Canvas Footer Actions -->
+              <div class="canvas-action-dock">
+                <button class="btn btn-sm btn-outline" id="btn-download-image">
+                  <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                  Download PNG
+                </button>
+                <button class="btn btn-sm btn-outline" id="btn-copy-image-canvas">
+                  <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  Copy to Clipboard
+                </button>
+                <button class="btn btn-sm btn-outline" id="btn-send-to-vision">
+                  <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                  Analyze with Vision AI
+                </button>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- ============================================ -->
+        <!-- VIEW 4: VISION INSPECTOR                     -->
+        <!-- ============================================ -->
+        <section class="view-panel" id="view-vision">
+          <div class="vision-layout">
+            <div class="vision-upload-column">
+              <div class="drop-zone" id="vision-drop-zone">
+                <input type="file" id="vision-file-input" accept="image/*" style="display: none;">
+                <div class="drop-zone-content" id="drop-zone-content">
+                  <div class="drop-icon">📸</div>
+                  <h3>Drag & Drop Image or Click to Browse</h3>
+                  <p>Supports PNG, JPG, WEBP, SVG diagrams, screenshots, UI designs</p>
+                  <button class="btn btn-sm btn-primary" id="btn-browse-vision">Choose File</button>
+                </div>
+                <div class="preview-display" id="vision-preview-display" style="display: none;">
+                  <img id="vision-uploaded-img" src="" alt="Uploaded visual">
+                  <button class="btn btn-xs btn-danger remove-img-btn" id="btn-remove-vision-img">Change Image</button>
+                </div>
+              </div>
+
+              <div class="vision-query-box">
+                <label class="section-label" for="vision-query-input">Ask Question About Visual</label>
+                <div class="input-with-button">
+                  <input type="text" id="vision-query-input" class="glass-input" placeholder="e.g. Describe this diagram, extract text, evaluate UI UX...">
+                  <button class="btn btn-primary" id="btn-run-vision-inspect">Analyze</button>
+                </div>
+                <div class="quick-vision-prompts">
+                  <button class="ai-pill-btn" data-vision-query="Detect objects, layout hierarchy, and overall scene composition in detail.">Objects & Scene</button>
+                  <button class="ai-pill-btn" data-vision-query="Perform OCR: Extract all visible text and structure it as clean markdown.">Extract Text (OCR)</button>
+                  <button class="ai-pill-btn" data-vision-query="Review this UI mockup: Provide UX critiques, accessibility assessment, and styling feedback.">UI/UX Audit</button>
+                  <button class="ai-pill-btn" data-vision-query="Generate production-ready HTML and modern Tailwind/CSS code for this design.">Generate Code</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="vision-results-column">
+              <div class="results-header">
+                <h3>Visual Intelligence Report</h3>
+                <span class="badge badge-success" id="vision-badge">Ready</span>
+              </div>
+              <div class="vision-report-body" id="vision-report-body">
+                <div class="empty-state">
+                  <div class="empty-icon">🔍</div>
+                  <h3>No image analyzed yet</h3>
+                  <p>Upload a file or choose a preset to inspect visual elements, OCR text, and generate code.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================ -->
+        <!-- VIEW 5: AUDIO & VOICE STUDIO                 -->
+        <!-- ============================================ -->
+        <section class="view-panel" id="view-audio">
+          <div class="audio-studio-layout">
+            
+            <div class="audio-visualizer-card">
+              <div class="audio-card-header">
+                <div class="audio-status">
+                  <span class="mic-status-dot" id="audio-record-indicator"></span>
+                  <span id="audio-timer">00:00.00</span>
+                </div>
+                <div class="audio-freq-label">Web Audio Real-Time FFT Visualizer</div>
+              </div>
+
+              <!-- Canvas Waveform / Spectrogram -->
+              <div class="visualizer-canvas-wrap">
+                <canvas id="audio-visualizer-canvas" width="800" height="260"></canvas>
+              </div>
+
+              <div class="audio-controls-row">
+                <button class="btn btn-lg btn-primary" id="btn-toggle-mic">
+                  <svg id="mic-icon-svg" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="23"></line><line x1="8" y1="23" x2="16" y2="23"></line></svg>
+                  <span id="mic-btn-text">Start Microphone Visualizer</span>
+                </button>
+                <button class="btn btn-lg btn-outline" id="btn-synth-voice">
+                  <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+                  <span>Test Neural TTS Playback</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Voice Transcription & Insights -->
+            <div class="audio-insights-grid">
+              <div class="glass-card">
+                <div class="card-head">
+                  <h4>Live Speech Transcription</h4>
+                  <span class="badge" id="speech-recognition-badge">Web Speech API</span>
+                </div>
+                <div class="card-body">
+                  <div class="transcription-stream-box" id="live-transcription-box">
+                    <em>Speak into your microphone to view real-time live transcribed sentences here...</em>
+                  </div>
+                </div>
+              </div>
+
+              <div class="glass-card">
+                <div class="card-head">
+                  <h4>Acoustic Metrics & AI Sentiment</h4>
+                </div>
+                <div class="card-body">
+                  <div class="metrics-list">
+                    <div class="metric-row">
+                      <span>Audio Input Level:</span>
+                      <div class="progress-bar-bg"><div class="progress-bar-fill" id="meter-volume" style="width: 0%;"></div></div>
+                    </div>
+                    <div class="metric-row">
+                      <span>Dominant Frequency:</span>
+                      <span class="metric-val" id="val-frequency">0 Hz</span>
+                    </div>
+                    <div class="metric-row">
+                      <span>Voice Activity Confidence:</span>
+                      <span class="metric-val" id="val-vad">Inactive</span>
+                    </div>
+                    <div class="metric-row">
+                      <span>Sentiment Tone:</span>
+                      <span class="metric-val highlight" id="val-sentiment">Neutral / Attentive</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- ============================================ -->
+        <!-- VIEW 6: HISTORY & ARCHIVES                   -->
+        <!-- ============================================ -->
+        <section class="view-panel" id="view-history">
+          <div class="history-layout">
+            <div class="history-header">
+              <h3>Saved Sessions & Generated Artifacts</h3>
+              <button class="btn btn-sm btn-danger" id="btn-clear-all-history">Clear All Data</button>
+            </div>
+
+            <div class="history-items-grid" id="history-items-grid">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================ -->
+        <!-- VIEW 7: SETTINGS & API CONFIG                -->
+        <!-- ============================================ -->
+        <section class="view-panel" id="view-settings">
+          <div class="settings-container">
+            <div class="settings-card">
+              <h3>AI Engine & Connectivity</h3>
+              <p class="settings-desc">Configure your API keys for live cloud reasoning or switch seamlessly to the built-in Smart Simulation engine.</p>
+
+              <div class="form-group">
+                <label for="input-gemini-key">Google Gemini API Key (Optional)</label>
+                <div class="input-with-button">
+                  <input type="password" id="input-gemini-key" class="glass-input" placeholder="AIzaSy...">
+                  <button class="btn btn-primary" id="btn-save-key">Save & Connect</button>
+                </div>
+                <span class="form-hint">Stored securely in your local browser storage (`localStorage`). No keys are sent to external servers.</span>
+              </div>
+
+              <div class="form-group">
+                <label for="setting-temperature">Creativity (Temperature: <span id="temp-display">0.7</span>)</label>
+                <input type="range" id="setting-temperature" min="0" max="1" step="0.05" value="0.7" class="range-slider">
+              </div>
+
+              <div class="form-group">
+                <label for="setting-max-tokens">Max Response Tokens: <span id="tokens-display">2048</span></label>
+                <input type="range" id="setting-max-tokens" min="256" max="8192" step="256" value="2048" class="range-slider">
+              </div>
+
+              <div class="form-group">
+                <label for="setting-custom-system-prompt">Custom Global Persona / System Prompt</label>
+                <textarea id="setting-custom-system-prompt" class="glass-textarea" rows="3" placeholder="You are a high-level senior software engineer and architect with expertise in full-stack web applications..."></textarea>
+              </div>
+
+              <div class="settings-footer-actions">
+                <button class="btn btn-primary" id="btn-save-all-settings">Save All Settings</button>
+                <button class="btn btn-ghost" id="btn-reset-default-settings">Reset to Defaults</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- Command Palette Modal (Ctrl+K) -->
+  <div class="modal-backdrop" id="cmd-modal-backdrop" style="display: none;">
+    <div class="cmd-palette-box">
+      <div class="cmd-search-row">
+        <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        <input type="text" id="cmd-palette-input" placeholder="Type a command or jump to module..." autofocus>
+        <kbd>ESC</kbd>
+      </div>
+
+      <div class="cmd-results-list" id="cmd-results-list">
+        <div class="cmd-item" data-action="tab-chat">
+          <span class="cmd-icon">💬</span>
+          <span class="cmd-title">Go to OmniChat</span>
+          <span class="cmd-hint">Multi-modal Conversational AI</span>
+        </div>
+        <div class="cmd-item" data-action="tab-code">
+          <span class="cmd-icon">⚡</span>
+          <span class="cmd-title">Go to Code Studio</span>
+          <span class="cmd-hint">Live Sandbox & AI Refactor</span>
+        </div>
+        <div class="cmd-item" data-action="tab-image">
+          <span class="cmd-icon">🎨</span>
+          <span class="cmd-title">Go to Image Studio</span>
+          <span class="cmd-hint">Generative Canvas & Filters</span>
+        </div>
+        <div class="cmd-item" data-action="tab-vision">
+          <span class="cmd-icon">👁️</span>
+          <span class="cmd-title">Go to Vision Inspector</span>
+          <span class="cmd-hint">OCR & Visual Auditing</span>
+        </div>
+        <div class="cmd-item" data-action="tab-audio">
+          <span class="cmd-icon">🎙️</span>
+          <span class="cmd-title">Go to Audio & Voice</span>
+          <span class="cmd-hint">Real-time Spectrum & Transcription</span>
+        </div>
+        <div class="cmd-item" data-action="toggle-theme">
+          <span class="cmd-icon">🌓</span>
+          <span class="cmd-title">Toggle Dark / Light Theme</span>
+          <span class="cmd-hint">Switch Color Palette</span>
+        </div>
+        <div class="cmd-item" data-action="clear-chat">
+          <span class="cmd-icon">🗑️</span>
+          <span class="cmd-title">Clear Current Chat Conversation</span>
+          <span class="cmd-hint">Reset Messages</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- Application Logic -->
+  <script src="app.js"></script>
+</body>
+</html>
