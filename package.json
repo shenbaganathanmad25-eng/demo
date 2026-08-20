@@ -1,0 +1,29 @@
+{
+  "name": "pixelcraft-ai",
+  "version": "1.0.0",
+  "description": "Full-stack AI Image Studio and Gallery Hub",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "keywords": [
+    "express",
+    "ai-image-generator",
+    "pollinations-api",
+    "full-stack",
+    "glassmorphism"
+  ],
+  "author": "Antigravity",
+  "license": "MIT",
+  "dependencies": {
+    "axios": "^1.7.2",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "uuid": "^10.0.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.4"
+  }
+}
